@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Svētku tradīcijas pasaulē – krustvārdu mīkla 5. klasei</title>
+<title>Svētku tradīcijas pasaulē 2 – krustvārdu mīkla 5. klasei</title>
 <style>
   :root{
     --fs:22px; --cell:40px;
@@ -59,7 +59,6 @@
   .cell.good{background:#c9f0d6}
   .cell.bad{background:#f9c9c3}
   .cell.almost{background:#ffe1b0}
-  .cell.hinted input{color:var(--blue)}
   .current-clue{
     background:#eef4ff;border:3px solid var(--blue);border-radius:14px;padding:10px 14px;margin-bottom:12px;text-align:left;min-height:3em
   }
@@ -105,8 +104,8 @@
 <canvas id="snow"></canvas>
 <div class="wrap">
   <header>
-    <div style="font-size:2.4em">🎄 🌍 🎆</div>
-    <h1>Svētku tradīcijas pasaulē</h1>
+    <div style="font-size:2.4em">🔔 🌍 ⭐</div>
+    <h1>Svētku tradīcijas pasaulē – 2. mīkla</h1>
     <p>Krustvārdu mīkla 5. klasei · 20 jautājumi</p>
   </header>
 
@@ -122,7 +121,7 @@
   <section class="card">
     <h2>🎁 Kā spēlēt?</h2>
     <p>Noklikšķini uz rūtiņas vai jautājuma un raksti atbildi. Atbildes raksti ar garumzīmēm un mīkstinājuma zīmēm (ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ū, ž)! Ja tavā tastatūrā to nav, izmanto burtu pogas zem mīklas.</p>
-    <p>Par katru vārdu, ko atminēji bez palīdzības, saņem <b>2 punktus</b>. Ja izmantoji padomu “Atklāt burtu”, saņem <b>1 punktu</b>.</p>
+    <p>Par katru pareizi atminēto vārdu saņem <b>1 punktu</b>. Ja vārds nav pareizs, izlasi jautājumu vēlreiz un mēģini vēlreiz!</p>
     <label for="studentName"><b>Tavs vārds:</b></label>
     <input type="text" id="studentName" placeholder="Ieraksti savu vārdu" oninput="save()"
       style="font-family:inherit;font-size:1em;width:100%;padding:10px;border-radius:12px;border:3px solid #b9cde6">
@@ -136,7 +135,6 @@
       <div class="row">
         <button onclick="checkWord()">✔ Pārbaudīt vārdu</button>
         <button onclick="checkAll()">✔✔ Pārbaudīt visu</button>
-        <button class="sec" onclick="revealLetter()">💡 Atklāt burtu</button>
         <button class="red" onclick="clearWord()">⌫ Notīrīt vārdu</button>
       </div>
       <div class="fb" id="fb"></div>
@@ -161,7 +159,7 @@
 </div>
 
 <script>
-const DATA = {"rows": 17, "cols": 18, "words": [{"answer": "PIPARKŪKAS", "row": 5, "col": 8, "dir": "across", "num": 9, "country": "Latvija", "clue": "Smaržīgi svētku cepumi ar ingveru un kanēli.", "icon": "🍪"}, {"answer": "SALAVECIS", "row": 4, "col": 11, "dir": "down", "num": 8, "country": "Latvija", "clue": "Kā Latvijā sauc sirmo vīru ar baltu bārdu, kas nes dāvanas?", "icon": "🎅"}, {"answer": "ZIRNEKLIS", "row": 0, "col": 13, "dir": "down", "num": 2, "country": "Ukraina", "clue": "Kura kukaiņa tīkla rotājumus Ukrainā liek eglītē, jo leģenda stāsta, ka tas to izrotāja?", "icon": "🕸️"}, {"answer": "MONĒTA", "row": 0, "col": 16, "dir": "down", "num": 3, "country": "Grieķija", "clue": "Kas ir iecepts Grieķijas Jaungada kūkā? Kas to atrod, tam visu gadu būs veiksme.", "icon": "🪙"}, {"answer": "LAPZEME", "row": 9, "col": 5, "dir": "across", "num": 13, "country": "Somija", "clue": "Kurā Somijas ziemeļu novadā, kā stāsta, dzīvo Ziemassvētku vecītis?", "icon": "🦌"}, {"answer": "PUDIŅŠ", "row": 9, "col": 7, "dir": "down", "num": 14, "country": "Lielbritānija", "clue": "Tradicionālais britu Ziemassvētku deserts ar žāvētiem augļiem – Ziemassvētku ...", "icon": "🍮"}, {"answer": "PIŅATA", "row": 4, "col": 6, "dir": "down", "num": 7, "country": "Meksika", "clue": "Ar saldumiem pildīta figūra, kuru Meksikā svētkos sit ar nūju, līdz tā plīst.", "icon": "🪅"}, {"answer": "RĪGA", "row": 7, "col": 8, "dir": "across", "num": 11, "country": "Latvija", "clue": "Kurā pilsētā 1510. gadā, iespējams, izrotāja vienu no pirmajām Ziemassvētku eglēm?", "icon": "🎄"}, {"answer": "CEPUMUS", "row": 10, "col": 11, "dir": "across", "num": 15, "country": "ASV", "clue": "Ko bērni ASV kopā ar glāzi piena atstāj Ziemassvētku vecītim?", "icon": "🥛"}, {"answer": "BEFANA", "row": 7, "col": 1, "dir": "across", "num": 10, "country": "Itālija", "clue": "Kā sauc labo raganu, kas Itālijā 6. janvāra naktī nes bērniem saldumus?", "icon": "🧹"}, {"answer": "VASARA", "row": 8, "col": 11, "dir": "across", "num": 12, "country": "Austrālija", "clue": "Kurš gadalaiks ir Austrālijā Ziemassvētku laikā?", "icon": "☀️"}, {"answer": "LŪCIJA", "row": 12, "col": 4, "dir": "across", "num": 16, "country": "Zviedrija", "clue": "Kura svētā diena Zviedrijā ir 13. decembrī, kad meitene baltā tērpā nes sveču vainagu?", "icon": "🕯️"}, {"answer": "SPĀNIJA", "row": 12, "col": 11, "dir": "across", "num": 17, "country": "Nīderlande", "clue": "No kuras valsts ar tvaikoni Nīderlandē ierodas Sinterklāss?", "icon": "⛵"}, {"answer": "PŪĶIS", "row": 12, "col": 12, "dir": "down", "num": 18, "country": "Ķīna", "clue": "Kura mītiska radījuma dejas izrāda Ķīnas Jaunajā gadā?", "icon": "🐉"}, {"answer": "ADVENTES", "row": 16, "col": 5, "dir": "across", "num": 19, "country": "Vācija", "clue": "Vācijā radās ... kalendārs, kurā katru dienu līdz Ziemassvētkiem atver vienu lodziņu.", "icon": "📅"}, {"answer": "GRĀMATAS", "row": 1, "col": 4, "dir": "down", "num": 5, "country": "Islande", "clue": "Ko Islandē dāvina Ziemassvētku vakarā, lai visu nakti varētu lasīt?", "icon": "📚"}, {"answer": "BLUĶIS", "row": 1, "col": 9, "dir": "across", "num": 6, "country": "Latvija", "clue": "Ko Latvijā Ziemassvētkos velk pa sētu, lai savāktu gada nelaimes un pēc tam sadedzinātu?", "icon": "🪵"}, {"answer": "VĪNOGAS", "row": 1, "col": 0, "dir": "across", "num": 4, "country": "Spānija", "clue": "Ko Spānijā ēd Jaungada pusnaktī – pa vienai ar katru no 12 pulksteņa sitieniem?", "icon": "🍇"}, {"answer": "ALVA", "row": 0, "col": 10, "dir": "down", "num": 1, "country": "Latvija", "clue": "Kādu metālu Vecgada vakarā kausē, lai lietu laimes?", "icon": "🔮"}, {"answer": "BUDĒĻI", "row": 7, "col": 1, "dir": "down", "num": 10, "country": "Latvija", "clue": "Kā sauc maskotos ciemiņus, kas Ziemassvētkos staigā no mājas uz māju un nes svētību?", "icon": "🎭"}]};
+const DATA = (s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.split("").reverse().join("")),c=>c.charCodeAt(0)))))("91VficqkfCvIgojIu92YpJCIsIiLu4CIqVGbBSsagM3qFLWZuBSgETWYnBSgErWYtF2aBSsbg0WY0BCLzVnhFLXa6Bycvt2kEzWZwBCZTSMIz92a0NJx2N3ch1WZppFIzF2agoTYqNJxjlGdgEIxqlmd0FGTiAiOiUWdsNmIgwiIhpWa2RXYMJCI6ISeyRnb192YiACL5EDI6ISb15mIgwiIzN3byNWYiAiOiIXakJCIsADI6ICbvNmIgwiNxAiOic3byJCIsIyUBJVQTFkIgojIyV2dz5WYisHIs0nIv24nwLCI6IibvNWaiACLi8TgELXYrFmdgU3a0NJx2N3ch1WZppFIkNJxgEIxulWYytWVg82agwSdkVWbg4Wdg0WgEz2aTS8cgUnhF/2Zh1GIyFGI1JHd1BHI1FaxllmdrBybkxWYzByY1F2cgEIxLJCI6ISZ1x2YiACLiEmbpFmcrVlIgojI5JHduV3bjJCIsQTMgojItVnbiACLi42dvRmIgojIylGZiACL3EDI6ICbvNmIgwSOgojI39mciACLiEkSUV1SiAiOiIXZ3NnbhJyegwSfiEpqfCvIgojIu92YpJCIsIyPBSMZhdGIBSsah5WdhpEIdCo4jVGbllGnAKOIrSMdrFmbzVHcgkmhFHIxkBSgEvGIv5kIgojIlVHbjJCIsISYqlmbBSMRiAiOiknc05WdvNmIgwSMgojItVnbiACLi42dvRmIgojIylGZiACLyAiOiw2bjJCIsADI6IydvJnIgwiITx0USSsULJCI6Iicld3cuFmI7BCL9JSlR+J8iAiOi42bjlmIgwiI/M3ZrSscllWbgUHdrWsYgMHZhdGIpFGbgwyqET3ah5GIhRWYn5WdhpEIrxWZ2BSarNJx2xWajBSa6RWdhRGIBSsapx2qErXYyJEIzVmYTSsckBychNXgEL3agMXYkFIxLJCI6ISZ1x2YiACLiEmapx2qErXYyJkIgojI5JHduV3bjJCIsQDI6ISb15mIgwiIzN3byNWYiAiOiIXakJCIsETMgojIs92YiACLzAiOic3byJCIsISQUxUQCJCI6Iicld3cuFmI7BCL9JCqcKuIgojIu92YpJCIsIyPtVWa0NXZpJ3ZgUWawBichtWZpBHIvtGIsUXb1pWgET3byBSdhWcZpZHdhxGI1R3bklWZ2BSbllWbsF2cg8mbgMWdhNHIBS8SiAiOiUWdsNmIgwiIhpWa2RXYMJCI6ISeyRnb192YiACL5AiOi0WduJCIsIib39GZiAiOiIXakJCIsUTMgojIs92YiACL2AiOic3byJCIsIyUJJVVaVFUiAiOiIXZ3NnbhJyegwSfiQJlfCvIgojIu92YpJCIsIyPzVmepVmcggDMxAibht2cgsKx0tWYuBSYkF2ZuVXYKBycvxLxw1WZ0Bych5WgEDXYKBychtkIgojIlVHbjJCIsISYuFIxwFmSiAiOiknc05WdvNmIgwyNxAiOi0WduJCIsIib39GZiAiOiIXakJCIsEDI6ICbvNmIgwiMxAiOic3byJCIsIyUOFkVaJCI6Iicld3cuFmI7BCL9JSqq+J8iAiOi42bjlmIgwiI/MXZk5WdrV2cgEGdpF2azBSazlmdgI3kE3WYrBCL1R3ch1GIhBHIzFmvFnWYs9mbgsKx0tWYuNXdwBSYkF2ZuVXYKBSgEL3kEb3az1WahRFIBS8ay9ma1VYxgMXYLJCI6ISZ1x2YiACLiY1UBJCI6ISeyRnb192YiACLwEDI6ISb15mIgwiIzN3byNWYiAiOiIXakJCIsADI6ICbvNmIgwyNgojI39mciACLiEkQNVlQiAiOiIXZ3NnbhJyegwSfiAbjfCvIgojIu92YpJCIsIiLu4CIht2brByYTSMcgMXgETXYrNnepBSnAKObrO8bOBSZkBSZoN2uDLEnAKOIht2qFvGI1tGdTSsdzBychpWaj5WYyZkIgojIlVHbjJCIsISYql2YuFmcGJCI6ISeyRnb192YiACLyAiOi0WduJCIsIib39GZiAiOiIXakJCIsITMgojIs92YiACLwAiOic3byJCIsISRMF0RBBlIgojIyV2dz5WYisHIs0nIwy4nwLCI6IibvNWaiACLi4SdGWca052kEbXazBSYuFIxwl2YyFWbgMJgiDSd2xWYiBSblZYxhNHIsQ2byRXYg8GdgMXYLByPBSsc0VHc6VWaiBSdztKxyBSdrR3kEb3cgMHdwNJxsNXYwBicpBychtkIgojIlVHbjJCIsISYql2oEPJx2J3bOJCI6ISeyRnb192YiACL2AiOi0WduJCIsIycz9mcjFmIgojIylGZiACL4AiOiw2bjJCIsUDI6IydvJnIgwiIFxURE5UQNJCI6Iicld3cuFmI7BCL9JCml+J8iAiOi42bjlmIgwiI/MXY0NJxu9WbgMXY6FWbgEmbpRWgEfGdhBSZpRHIvpGIsEIxkF2ZuVXYKBCZTSMIBSsapxWgETXSgMXdnVXYhW8aBSMcgMXdkFIxLJCI6ISZ1x2YiACLiEmapxWgETXSiAiOiknc05WdvNmIgwCOgojItVnbiACLi42dvRmIgojIylGZiACL2AiOiw2bjJCIsYDI6IydvJnIgwiITF0QSSMTiAiOiIXZ3NnbhJyegwSfi8IuvrYlfCvIgojIu92YpJCIsIyP1JXZp1GI1tGdTSsdzNXYtVWaaBSYulGZ1x2chBHIrSsci1WZjVGZg4CNyASdkF2ZgUnc0F2agEIx0NJxzxWawBychpWat92UgEIxyV3SiAiOiUWdsNmIgwiIhpWat92UiAiOiknc05WdvNmIgwSNxAiOi0WduJCIsIycz9mcjFmIgojIylGZiACLzEDI6ICbvNmIgwCMxAiOic3byJCIsISVLJVVUJCI6Iicld3cuFmI7BCL9Jyj4+evN+J8iAiOi42bjlmIgwiIu4iLgEWoFvWd0BSYuVWaWByPtFmhFnWbll2Yg0WY0tKxklWYnVmbgEmdrSsciBSY0FIx0NHdhByallGdgEGZsF2ZgU3a0NJx2NHIllGcgEIxqlGbvBFIzF2SiAiOiUWdsNmIgwiIhpWas9GUiAiOiknc05WdvNmIgwSMxAiOi0WduJCIsIib39GZiAiOiIXakJCIsMTMgojIs92YiACL3AiOic3byJCIsISQUVUSWJCI6Iicld3cuFmI7BCL9JynQ+J8iAiOi42bjlmIgwiIhEIxu5WY2BCdhBHIyVHdg0WZptGdTSsdzByctJXawByb0BiepVmc+WcYEByPBSsaphWZMSMIz5WZpR2kEDSdrR3kEb3czFWbllmWgMXah5WZ2xWYnBicpByc2lmegEmc1tkIgojIlVHbjJCIsISYqlGalxIxiAiOiknc05WdvNmIgwiNxAiOi0WduJCIsIycz9mcjFmIgojIylGZiACL5AiOiw2bjJCIsETMgojI39mciACLiEEUSF0SiAiOiIXZ3NnbhJyegwSfiAZriLCI6IibvNWaiACLi8zchpWgE3GIBSMdvJHIzFIxutKxwlGbpZEItVWayV3agIXYgwSnAKObvJXYwxJgiDSayVHdrVHbgUWaulWYzFIxytGIylGIBScby9mZgEIxkFIxLJCI6ISZ1x2YiACLiMXYutKxwlGbpZkIgojI5JHduV3bjJCIscTMgojItVnbiACLiM3cvJ3YhJCI6IicpRmIgwSMgojIs92YiACLyEDI6IydvJnIgwiIF5kWHlUQWplIgojIyV2dz5WYisHIs0nIE64nwLCI6IibvNWaiACLi8TasdWZgU3a0NJx2N3ch1WZppFI1xWZpxGIh5Wa2FIxkBSdkF2ZgUnc0F2ag8Gbz9EIpFGdTS8cslGcgkWYyV3SiAiOiUWdsNmIgwiIhpWajS8kEbncv5kIgojI5JHduV3bjJCIsUDI6ISb15mIgwiIzN3byNWYiAiOiIXakJCIsIDI6ICbvNmIgwCNgojI39mciACLiEkTPRkTPxkIgojIyV2dz5WYisHIs0nIGO5nwLCI6IibvNWaiACLi8TgErWaw9Wa0VEIulmdzByc1tGdTSsdzNXYtVWaaByqEPXZuNJxtBSgELXdLJCI6ISZ1x2YiACLiEmapB3bpRXRiAiOiknc05WdvNmIgwyNgojItVnbiACLi42dvRmIgojIylGZiACL0AiOiw2bjJCIsYDI6IydvJnIgwiITlkUASsVOFkSiAiOiIXZ3NnbhJyegwSfiY5pfCvIgojIu92YpJCIsIyPtFIxGWcayF2ahZHI1tGdTSsdzByctJXawBSgELXYrFmdgU3a0NJx2N3ch1WZppFIzFGZvRGIpxWgE72bpNWakFmc0BSat92cgIXdLJCI6ISZ1x2YiACLiEmap12bTJCI6ISeyRnb192YiACL4EDI6ISb15mIgwiIzN3byNWYiAiOiIXakJCIsATMgojIs92YiACL0EDI6IydvJnIgwiITRlUJBlIgojIyV2dz5WYisHIs0nIPi77Nu5nwLCI6IibvNWaiACLi4iLuASdrR3kEb3czFWbllmWg8zc15WZpJ3kErHZgMXd0NnchtGIuVHIzF2arW8ayFGcpBHIsMXdtVnaBSMdvJHIk9GZyFIxwBic1tGIsM3btV3a1FGbgUHdTS8cslGcgMXYql2YBSsVgsWZpR3buByqELnYtV2YlRGIzF2SiAiOiUWdsNmIgwiIhpWajFIxWJCI6ISeyRnb192YiACLzEDI6ISb15mIgwiIud3bkJCI6IicpRmIgwSMxAiOiw2bjJCIskDI6IydvJnIgwiIgWchFnkWEJVSUJCI6Iicld3cuFmI7BCL9JSuR+J8iAiOi42bjlmIgwiI/EIxqlmc0NXdBBSau9GZhZXYwBSYqFGbvtWaOBSgET3kEb3Ug8mbpF2ZhJHIvFaxvp2kETWZpJGIjVXYzBSgEvkIgojIlVHbjJCIsISYqlmc0NXdBJCI6ISeyRnb192YiACLzAiOi0WduJCIsIib39GZiAiOiIXakJCIsgDI6ICbvNmIgwiMgojI39mciACLiM1UVBVTBJ1SiAiOiIXZ3NnbhJyegwSfiMapfCvIgojIu92YpJCIsISItVWakJXgEbHIpR3crFmc6VFI/kycvlWjEvaxLhCIBSschtWY2BSdrR3kEb3czFWbllmWgEGZsF2ZgoXdgsWZpxGIpFaxllmd1RXZpxGI15WZpR2kEDyapNkIgojIlVHbjJCIsISY2VHdllGTiAiOiknc05WdvNmIgwiMxAiOi0WduJCIsIycz9mcjFmIgojIylGZiACLyAiOiw2bjJCIskDI6IydvJnIgwiIUlUTTRUQQZVSEJCI6Iicld3cuFmI7tFI6IyckJ3b3JCIsgTMgojIzx2bjJCIscTMgojIzd3byJye");
 const ROWS=DATA.rows, COLS=DATA.cols, WORDS=DATA.words;
 WORDS.forEach((w,i)=>{ w.id=i; w.cells=[]; for(let k=0;k<w.answer.length;k++){ w.cells.push(w.dir==="across"?[w.row,w.col+k]:[w.row+k,w.col]); } });
 const $=id=>document.getElementById(id);
@@ -171,7 +169,7 @@ WORDS.forEach(w=>{
   w.cells.forEach(([r,c],k)=>{ sol[key(r,c)]=w.answer[k]; (cellWords[key(r,c)]=cellWords[key(r,c)]||[]).push(w.id); });
   numAt[key(w.row,w.col)]=w.num;
 });
-let state={solved:{}, hints:{}, wrongTries:{}, hintCells:{}};
+let state={solved:{}, wrongTries:{}};
 let curWord=null, curCell=null;
 
 /* ---------- Režģis ---------- */
@@ -309,18 +307,18 @@ function solve(w){
 }
 function autoCheck(){
   // automātiski atzīmē vārdus, kas pilnīgi pareizi
-  WORDS.forEach(w=>{ if(!state.solved[w.id]){ const s=wordStatus(w); if(s.exact) { solve(w); if(w.id===curWord) showMsg("ok",`🌟 Pareizi! <b>${w.answer}</b> – ${w.country.replace(/^\S+\s/,"")}.`);} } });
+  WORDS.forEach(w=>{ if(!state.solved[w.id]){ const s=wordStatus(w); if(s.exact) { solve(w); if(w.id===curWord) showMsg("ok",`🌟 Pareizi! ${w.num}. jautājums (${w.country}) atminēts.`);} } });
 }
 function showMsg(cls,html){ const f=$("fb"); f.className="fb show "+cls; f.innerHTML=html; }
 function checkWord(){
   if(curWord===null){ showMsg("mid","👆 Vispirms izvēlies vārdu!"); return; }
   const w=WORDS[curWord], s=wordStatus(w);
   markWord(w);
-  if(s.exact){ solve(w); showMsg("ok",`🌟 Pareizi! <b>${w.answer}</b>`); return; }
+  if(s.exact){ solve(w); showMsg("ok",`🌟 Pareizi! ${w.num}. jautājums atminēts.`); return; }
   state.wrongTries[w.id]=(state.wrongTries[w.id]||0)+1; save();
   if(!s.full) showMsg("mid","✏️ Vārds vēl nav pabeigts. Aizpildi visas rūtiņas!");
   else if(s.baseOk) showMsg("mid","🔤 Gandrīz! Pārbaudi garumzīmes un mīkstinājuma zīmes (oranžās rūtiņas).");
-  else showMsg("bad","❄️ Vēl nav pareizi. Sarkanās rūtiņas ir nepareizas. Izlasi jautājumu vēlreiz vai izmanto 💡 padomu!");
+  else showMsg("bad","❄️ Vēl nav pareizi. Sarkanās rūtiņas ir nepareizas. Izlasi jautājumu vēlreiz un padomā!");
 }
 function checkAll(){
   let ok=0, wrong=0, empty=0;
@@ -328,31 +326,17 @@ function checkAll(){
   save();
   showMsg(wrong?"mid":(empty?"mid":"ok"),`✅ Pareizi: <b>${ok}</b> &nbsp; ❌ Kļūdaini: <b>${wrong}</b> &nbsp; ⬜ Nepabeigti: <b>${empty}</b><br><span class="hint">Zaļš – pareizi, oranžs – trūkst garumzīmes vai mīkstinājuma zīmes, sarkans – nepareizs burts.</span>`);
 }
-function revealLetter(){
-  if(curWord===null){ showMsg("mid","👆 Vispirms izvēlies vārdu!"); return; }
-  const w=WORDS[curWord];
-  if(state.solved[w.id]) return;
-  let target=curCell && w.cells.some(([r,c])=>r===curCell[0]&&c===curCell[1]) && inputAt(...curCell).value!==sol[key(...curCell)] ? curCell : null;
-  if(!target) target=w.cells.find(([r,c])=>inputAt(r,c).value!==sol[key(r,c)]);
-  if(!target) return;
-  const inp=inputAt(...target); inp.value=sol[key(...target)];
-  $("c_"+key(...target)).classList.add("hinted"); state.hintCells[key(...target)]=1;
-  const nxt=w.cells.find(([r,c])=>!inputAt(r,c).value); if(nxt){ curCell=nxt; inputAt(...nxt).focus(); highlight(); }
-  cellWords[key(...target)].forEach(id=>{ state.hints[id]=(state.hints[id]||0)+1; });
-  save(); autoCheck(); updateScore();
-  showMsg("mid","💡 Viens burts atklāts. Par šo vārdu saņemsi 1 punktu.");
-}
 function clearWord(){
   if(curWord===null) return;
   const w=WORDS[curWord]; if(state.solved[w.id]) return;
-  w.cells.forEach(([r,c])=>{ const k=key(r,c); if(cellWords[k].some(id=>state.solved[id])) return; inputAt(r,c).value=""; $("c_"+k).classList.remove("good","bad","almost","hinted"); });
+  w.cells.forEach(([r,c])=>{ const k=key(r,c); if(cellWords[k].some(id=>state.solved[id])) return; inputAt(r,c).value=""; $("c_"+k).classList.remove("good","bad","almost"); });
   save();
 }
-function pointsFor(id){ return state.solved[id] ? (state.hints[id]?1:2) : 0; }
+function pointsFor(id){ return state.solved[id] ? 1 : 0; }
 function updateScore(){
   const n=Object.keys(state.solved).length;
   $("solvedN").textContent=n;
-  $("pts").textContent=WORDS.reduce((a,w)=>a+pointsFor(w.id),0)+" / "+WORDS.length*2;
+  $("pts").textContent=WORDS.reduce((a,w)=>a+pointsFor(w.id),0)+" / "+WORDS.length;
   $("prog").style.width=(n/WORDS.length*100)+"%";
 }
 
@@ -360,7 +344,7 @@ function updateScore(){
 function showFinal(){
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const name=$("studentName").value.trim()||"Skolēns";
-  const max=WORDS.length*2, pts=WORDS.reduce((a,w)=>a+pointsFor(w.id),0), pct=Math.round(pts/max*100);
+  const max=WORDS.length, pts=WORDS.reduce((a,w)=>a+pointsFor(w.id),0), pct=Math.round(pts/max*100);
   const solvedN=Object.keys(state.solved).length;
   let stars="⭐", msg="Labs sākums! Pamēģini atminēt vēl kādu vārdu.";
   if(pct>=85){stars="⭐⭐⭐";msg="Fantastiski! Tu esi īsts svētku tradīciju eksperts!";}
@@ -368,20 +352,18 @@ function showFinal(){
   const sorted=[...WORDS].sort((a,b)=>a.dir===b.dir?a.num-b.num:(a.dir==="across"?-1:1));
   let rows="";
   sorted.forEach(w=>{
-    const st=state.solved[w.id]?(state.hints[w.id]?"🟡 Ar padomu":"🟢 Pareizi"):"🔴 Nav atminēts";
-    rows+=`<tr><td>${w.num}${w.dir==="across"?"➡️":"⬇️"}</td><td>${w.country.replace(/^\S+\s/,"")}</td><td>${state.solved[w.id]?w.answer:"—"}</td><td>${st}</td><td style="text-align:center">${pointsFor(w.id)}/2</td></tr>`;
+    const st=state.solved[w.id]?"🟢 Pareizi":"🔴 Nav atminēts";
+    rows+=`<tr><td>${w.num}${w.dir==="across"?"➡️":"⬇️"}</td><td>${w.country.replace(/^\S+\s/,"")}</td><td>${st}</td><td style="text-align:center">${pointsFor(w.id)}/1</td></tr>`;
   });
   const unsolved=sorted.filter(w=>!state.solved[w.id]);
-  const hinted=sorted.filter(w=>state.solved[w.id]&&state.hints[w.id]);
   const tries=sorted.filter(w=>state.wrongTries[w.id]);
   // vai bija garumzīmju kļūdas
   const diacr=unsolved.filter(w=>{ const s=wordStatus(w); return s.full&&s.baseOk; });
   // valstis, kur jāpaskatās
-  const countries=[...new Set(unsolved.concat(hinted).map(w=>w.country.replace(/^\S+\s/,"")))];
+  const countries=[...new Set(unsolved.map(w=>w.country.replace(/^\S+\s/,"")))];
   let tips="";
   if(unsolved.length) tips+=`<li>Neatminētie vārdi: ${unsolved.map(w=>`<b>${w.num}${w.dir==="across"?"➡️":"⬇️"}</b> (${w.country.replace(/^\S+\s/,"")})`).join(", ")}. Izlasi jautājumus vēlreiz un mēģini vēlreiz!</li>`;
-  if(diacr.length) tips+=`<li>🔤 ${diacr.length} vārdos burti bija pareizi, bet trūka garumzīmes vai mīkstinājuma zīmes: ${diacr.map(w=>w.answer).join(", ")}. Pievērs uzmanību garumzīmēm!</li>`;
-  if(hinted.length) tips+=`<li>💡 Ar padomu atminēti: ${hinted.map(w=>w.answer).join(", ")}. Iegaumē šos vārdus!</li>`;
+  if(diacr.length) tips+=`<li>🔤 ${diacr.length} vārdos burti bija pareizi, bet trūka garumzīmes vai mīkstinājuma zīmes: ${diacr.map(w=>w.num+(w.dir==="across"?"➡️":"⬇️")).join(", ")}. Pievērs uzmanību garumzīmēm!</li>`;
   if(tries.length) tips+=`<li>🔁 Vārdi, kurus pārbaudīji vairākas reizes, līdz izdevās (vai neizdevās): ${tries.map(w=>`${w.num}${w.dir==="across"?"➡️":"⬇️"}`).join(", ")}.</li>`;
   if(countries.length) tips+=`<li>🌍 Vēl vari uzzināt vairāk par svētku tradīcijām šajās valstīs: <b>${countries.join(", ")}</b>.</li>`;
   const date=new Date().toLocaleDateString("lv-LV");
@@ -397,10 +379,10 @@ function showFinal(){
         <p class="hint">Datums: ${date}</p>
       </div>
       <div class="sum-block"><h3>📋 Rezultāti pa jautājumiem</h3>
-        <table class="sum-table"><thead><tr><th>Nr.</th><th>Valsts</th><th>Atbilde</th><th>Statuss</th><th>Punkti</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="sum-table"><thead><tr><th>Nr.</th><th>Valsts</th><th>Statuss</th><th>Punkti</th></tr></thead><tbody>${rows}</tbody></table>
       </div>
       <div class="sum-block"><h3>🔧 Manas kļūdas un kas jāuzlabo</h3>
-        ${tips?"<ul>"+tips+"</ul>":"<p>🎉 Kļūdu nav! Visi vārdi atminēti bez palīdzības.</p>"}
+        ${tips?"<ul>"+tips+"</ul>":"<p>🎉 Kļūdu nav! Visi vārdi atminēti pareizi.</p>"}
       </div>
       <p style="text-align:center">🎄 Priecīgus Ziemassvētkus un laimīgu Jauno gadu! 🎆</p>
     </div>
@@ -412,7 +394,7 @@ function showFinal(){
 function savePDF(){
   const el=$("pdfArea"); if(!el) return;
   const nm=($("studentName").value.trim()||"skolens").replace(/[^\p{L}\d _-]/gu,"").replace(/\s+/g,"_");
-  const file="Krustvardu_mikla_rezultats_"+nm+".pdf";
+  const file="Krustvardu_mikla_2_rezultats_"+nm+".pdf";
   if(typeof html2pdf==="undefined"){
     $("pdfMsg").textContent="Atvērsies drukāšanas logs. Printera vietā izvēlies “Saglabāt kā PDF” (Save as PDF).";
     document.body.classList.add("printing"); window.print(); document.body.classList.remove("printing"); return;
@@ -426,7 +408,7 @@ function savePDF(){
 }
 
 /* ---------- Saglabāšana ---------- */
-const KEY="krustvardu_tradicijas_5kl_v1";
+const KEY="krustvardu_tradicijas2_5kl_v1";
 function save(){
   try{
     const letters={}; Object.keys(sol).forEach(k=>{ const [r,c]=k.split("_"); const v=inputAt(+r,+c).value; if(v) letters[k]=v; });
@@ -439,7 +421,6 @@ function load(){
     state=Object.assign(state,d.state||{});
     $("studentName").value=d.name||"";
     Object.entries(d.letters||{}).forEach(([k,v])=>{ const [r,c]=k.split("_"); const i=inputAt(+r,+c); if(i) i.value=v; });
-    Object.keys(state.hintCells||{}).forEach(k=>{ const e=$("c_"+k); if(e) e.classList.add("hinted"); });
     Object.keys(state.solved).forEach(id=>{ const w=WORDS[id]; w.cells.forEach(([r,c])=>$("c_"+key(r,c)).classList.add("good")); $("clue_"+id).classList.add("solved"); });
   }catch(e){}
 }

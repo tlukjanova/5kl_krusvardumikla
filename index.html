@@ -57,6 +57,10 @@
   .cell.word{background:#fff3c4}
   .cell.cur{background:#ffd54f}
   .cell.good{background:#c9f0d6}
+  .cell.helped input{color:#2e6fb7}
+  .cell.helped::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#2e6fb7}
+  button.help{background:#8e44ad;box-shadow:0 4px 0 #5b2c6f}
+  button:disabled{opacity:.45;cursor:not-allowed}
   .cell.bad{background:#f9c9c3}
   .cell.almost{background:#ffe1b0}
   .current-clue{
@@ -121,7 +125,7 @@
   <section class="card">
     <h2>🎁 Kā spēlēt?</h2>
     <p>Noklikšķini uz rūtiņas vai jautājuma un raksti atbildi. Atbildes raksti ar garumzīmēm un mīkstinājuma zīmēm (ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ū, ž)! Ja tavā tastatūrā to nav, izmanto burtu pogas zem mīklas.</p>
-    <p>Par katru pareizi atminēto vārdu saņem <b>1 punktu</b>. Ja vārds nav pareizs, izlasi jautājumu vēlreiz un mēģini vēlreiz!</p>
+    <p>Par katru vārdu, ko atminēji pats, saņem <b>2 punktus</b>. Ja nevari atbildēt, spied <b>“🆘 Palūgt palīdzību”</b> – tiks atvērts viens burts. Katrā vārdā var atvērt <b>ne vairāk kā 2 burtus</b>. Par vārdu, kurā izmantoji palīdzību, saņem <b>1 punktu</b>.</p>
     <label for="studentName"><b>Tavs vārds:</b></label>
     <input type="text" id="studentName" placeholder="Ieraksti savu vārdu" oninput="save()"
       style="font-family:inherit;font-size:1em;width:100%;padding:10px;border-radius:12px;border:3px solid #b9cde6">
@@ -135,6 +139,7 @@
       <div class="row">
         <button onclick="checkWord()">✔ Pārbaudīt vārdu</button>
         <button onclick="checkAll()">✔✔ Pārbaudīt visu</button>
+        <button class="help" id="helpBtn" onclick="askHelp()">🆘 Palūgt palīdzību <span id="helpLeft"></span></button>
         <button class="red" onclick="clearWord()">⌫ Notīrīt vārdu</button>
       </div>
       <div class="fb" id="fb"></div>
@@ -169,7 +174,8 @@ WORDS.forEach(w=>{
   w.cells.forEach(([r,c],k)=>{ sol[key(r,c)]=w.answer[k]; (cellWords[key(r,c)]=cellWords[key(r,c)]||[]).push(w.id); });
   numAt[key(w.row,w.col)]=w.num;
 });
-let state={solved:{}, wrongTries:{}};
+let state={solved:{}, wrongTries:{}, help:{}, helpCells:{}};
+const HELP_MAX=2;
 let curWord=null, curCell=null;
 
 /* ---------- Režģis ---------- */
@@ -237,6 +243,7 @@ function highlight(){
   w.cells.forEach(([r,c])=>$("c_"+key(r,c)).classList.add("word"));
   if(curCell) $("c_"+key(...curCell)).classList.add("cur");
   const cl=$("clue_"+w.id); cl.classList.add("active");
+  updateHelpBtn();
   $("curClue").innerHTML=`<b>${w.num}. ${w.dir==="across"?"horizontāli ➡️":"vertikāli ⬇️"}</b> ${w.icon} <b style="color:var(--blue)">${w.country}</b><br>${w.clue} <span class="hint">(${w.answer.length} burti)</span>`;
 }
 function typeLetter(ch){
@@ -329,14 +336,40 @@ function checkAll(){
 function clearWord(){
   if(curWord===null) return;
   const w=WORDS[curWord]; if(state.solved[w.id]) return;
-  w.cells.forEach(([r,c])=>{ const k=key(r,c); if(cellWords[k].some(id=>state.solved[id])) return; inputAt(r,c).value=""; $("c_"+k).classList.remove("good","bad","almost"); });
+  w.cells.forEach(([r,c])=>{ const k=key(r,c); if(cellWords[k].some(id=>state.solved[id]) || state.helpCells[k]) return; inputAt(r,c).value=""; $("c_"+k).classList.remove("good","bad","almost"); });
   save();
 }
-function pointsFor(id){ return state.solved[id] ? 1 : 0; }
+function pointsFor(id){ return state.solved[id] ? ((state.help[id]||0)>0 ? 1 : 2) : 0; }
+function updateHelpBtn(){
+  const b=$("helpBtn"); if(!b) return;
+  if(curWord===null){ $("helpLeft").textContent=""; b.disabled=false; return; }
+  const used=state.help[curWord]||0, w=WORDS[curWord];
+  $("helpLeft").textContent = state.solved[curWord] ? "" : `(${HELP_MAX-used} no ${HELP_MAX})`;
+  b.disabled = !!state.solved[curWord] || used>=HELP_MAX;
+}
+function askHelp(){
+  if(curWord===null){ showMsg("mid","👆 Vispirms izvēlies vārdu, kuram vajag palīdzību!"); return; }
+  const w=WORDS[curWord];
+  if(state.solved[w.id]){ showMsg("ok","Šis vārds jau ir atminēts! 🌟"); return; }
+  const used=state.help[w.id]||0;
+  if(used>=HELP_MAX){ showMsg("mid",`🙂 Šajā vārdā jau atvērti ${HELP_MAX} burti. Pārējo mēģini atminēt pats! Izlasi jautājumu vēlreiz.`); return; }
+  // atver pirmo tukšo vai nepareizo burtu, kas vēl nav atvērts
+  const target=w.cells.find(([r,c])=>{ const k=key(r,c); return !state.helpCells[k] && inputAt(r,c).value!==sol[k]; });
+  if(!target){ showMsg("mid","Visi burti jau ir ierakstīti. Spied “Pārbaudīt vārdu”!"); return; }
+  const k=key(...target), inp=inputAt(...target);
+  inp.value=sol[k]; inp.readOnly=true;
+  state.helpCells[k]=1; state.help[w.id]=used+1;
+  const cell=$("c_"+k); cell.classList.remove("bad","almost"); cell.classList.add("helped");
+  save();
+  showMsg("mid",`🆘 Atvērts ${used+1}. burts (zilā krāsā). ${used+1<HELP_MAX?"Vari palūgt vēl vienu burtu.":"Vairāk palīdzības šim vārdam nav – tagad mēģini pats!"} Par šo vārdu saņemsi 1 punktu.`);
+  const nxt=w.cells.find(([r,c])=>!inputAt(r,c).value); if(nxt){ curCell=nxt; inputAt(...nxt).focus(); highlight(); }
+  autoCheck(); updateScore(); updateHelpBtn();
+}
 function updateScore(){
   const n=Object.keys(state.solved).length;
   $("solvedN").textContent=n;
-  $("pts").textContent=WORDS.reduce((a,w)=>a+pointsFor(w.id),0)+" / "+WORDS.length;
+  $("pts").textContent=WORDS.reduce((a,w)=>a+pointsFor(w.id),0)+" / "+WORDS.length*2;
+  updateHelpBtn();
   $("prog").style.width=(n/WORDS.length*100)+"%";
 }
 
@@ -344,7 +377,7 @@ function updateScore(){
 function showFinal(){
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const name=$("studentName").value.trim()||"Skolēns";
-  const max=WORDS.length, pts=WORDS.reduce((a,w)=>a+pointsFor(w.id),0), pct=Math.round(pts/max*100);
+  const max=WORDS.length*2, pts=WORDS.reduce((a,w)=>a+pointsFor(w.id),0), pct=Math.round(pts/max*100);
   const solvedN=Object.keys(state.solved).length;
   let stars="⭐", msg="Labs sākums! Pamēģini atminēt vēl kādu vārdu.";
   if(pct>=85){stars="⭐⭐⭐";msg="Fantastiski! Tu esi īsts svētku tradīciju eksperts!";}
@@ -352,11 +385,15 @@ function showFinal(){
   const sorted=[...WORDS].sort((a,b)=>a.dir===b.dir?a.num-b.num:(a.dir==="across"?-1:1));
   let rows="";
   sorted.forEach(w=>{
-    const st=state.solved[w.id]?"🟢 Pareizi":"🔴 Nav atminēts";
-    rows+=`<tr><td>${w.num}${w.dir==="across"?"➡️":"⬇️"}</td><td>${w.country.replace(/^\S+\s/,"")}</td><td>${st}</td><td style="text-align:center">${pointsFor(w.id)}/1</td></tr>`;
+    const hu=state.help[w.id]||0;
+    const st=state.solved[w.id]?(hu?"🟡 Ar palīdzību":"🟢 Pats"):"🔴 Nav atminēts";
+    const hs=hu?`🆘 ${hu} ${hu===1?"burts":"burti"}`:"—";
+    rows+=`<tr><td>${w.num}${w.dir==="across"?"➡️":"⬇️"}</td><td>${w.country.replace(/^\S+\s/,"")}</td><td>${st}</td><td>${hs}</td><td style="text-align:center">${pointsFor(w.id)}/2</td></tr>`;
   });
   const unsolved=sorted.filter(w=>!state.solved[w.id]);
   const tries=sorted.filter(w=>state.wrongTries[w.id]);
+  const helped=sorted.filter(w=>state.help[w.id]);
+  const helpTotal=helped.reduce((a,w)=>a+state.help[w.id],0);
   // vai bija garumzīmju kļūdas
   const diacr=unsolved.filter(w=>{ const s=wordStatus(w); return s.full&&s.baseOk; });
   // valstis, kur jāpaskatās
@@ -364,6 +401,7 @@ function showFinal(){
   let tips="";
   if(unsolved.length) tips+=`<li>Neatminētie vārdi: ${unsolved.map(w=>`<b>${w.num}${w.dir==="across"?"➡️":"⬇️"}</b> (${w.country.replace(/^\S+\s/,"")})`).join(", ")}. Izlasi jautājumus vēlreiz un mēģini vēlreiz!</li>`;
   if(diacr.length) tips+=`<li>🔤 ${diacr.length} vārdos burti bija pareizi, bet trūka garumzīmes vai mīkstinājuma zīmes: ${diacr.map(w=>w.num+(w.dir==="across"?"➡️":"⬇️")).join(", ")}. Pievērs uzmanību garumzīmēm!</li>`;
+  if(helped.length) tips+=`<li>🆘 Palīdzību izmantoji ${helped.length} ${helped.length===1?"vārdā":"vārdos"} (kopā ${helpTotal===1?"atvērts 1 burts":"atvērti "+helpTotal+" burti"}): ${helped.map(w=>`${w.num}${w.dir==="across"?"➡️":"⬇️"} (${w.country})`).join(", ")}. Nākamreiz pamēģini šos vārdus atminēt pats!</li>`;
   if(tries.length) tips+=`<li>🔁 Vārdi, kurus pārbaudīji vairākas reizes, līdz izdevās (vai neizdevās): ${tries.map(w=>`${w.num}${w.dir==="across"?"➡️":"⬇️"}`).join(", ")}.</li>`;
   if(countries.length) tips+=`<li>🌍 Vēl vari uzzināt vairāk par svētku tradīcijām šajās valstīs: <b>${countries.join(", ")}</b>.</li>`;
   const date=new Date().toLocaleDateString("lv-LV");
@@ -379,10 +417,10 @@ function showFinal(){
         <p class="hint">Datums: ${date}</p>
       </div>
       <div class="sum-block"><h3>📋 Rezultāti pa jautājumiem</h3>
-        <table class="sum-table"><thead><tr><th>Nr.</th><th>Valsts</th><th>Statuss</th><th>Punkti</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="sum-table"><thead><tr><th>Nr.</th><th>Valsts</th><th>Statuss</th><th>Palīdzība</th><th>Punkti</th></tr></thead><tbody>${rows}</tbody></table>
       </div>
       <div class="sum-block"><h3>🔧 Manas kļūdas un kas jāuzlabo</h3>
-        ${tips?"<ul>"+tips+"</ul>":"<p>🎉 Kļūdu nav! Visi vārdi atminēti pareizi.</p>"}
+        ${tips?"<ul>"+tips+"</ul>":"<p>🎉 Kļūdu nav! Visi vārdi atminēti pareizi un bez palīdzības.</p>"}
       </div>
       <p style="text-align:center">🎄 Priecīgus Ziemassvētkus un laimīgu Jauno gadu! 🎆</p>
     </div>
@@ -408,7 +446,7 @@ function savePDF(){
 }
 
 /* ---------- Saglabāšana ---------- */
-const KEY="krustvardu_tradicijas2_5kl_v1";
+const KEY="krustvardu_tradicijas2_5kl_v2";
 function save(){
   try{
     const letters={}; Object.keys(sol).forEach(k=>{ const [r,c]=k.split("_"); const v=inputAt(+r,+c).value; if(v) letters[k]=v; });
@@ -421,6 +459,8 @@ function load(){
     state=Object.assign(state,d.state||{});
     $("studentName").value=d.name||"";
     Object.entries(d.letters||{}).forEach(([k,v])=>{ const [r,c]=k.split("_"); const i=inputAt(+r,+c); if(i) i.value=v; });
+    state.help=state.help||{}; state.helpCells=state.helpCells||{};
+    Object.keys(state.helpCells).forEach(k=>{ const e=$("c_"+k); if(e){ e.classList.add("helped"); e.querySelector("input").readOnly=true; } });
     Object.keys(state.solved).forEach(id=>{ const w=WORDS[id]; w.cells.forEach(([r,c])=>$("c_"+key(r,c)).classList.add("good")); $("clue_"+id).classList.add("solved"); });
   }catch(e){}
 }
